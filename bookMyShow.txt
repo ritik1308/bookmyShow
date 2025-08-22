@@ -1,0 +1,97 @@
+
+//Theatre - table 
+
+
+CREATE TABLE Theatre (
+    theatre_id INT AUTO_INCREMENT PRIMARY KEY,
+    theatre_name VARCHAR(100) NOT NULL,
+    location VARCHAR(100) NOT NULL
+);
+
+//Movie table
+
+CREATE TABLE Movie (
+    movie_id INT AUTO_INCREMENT PRIMARY KEY,
+    movie_name VARCHAR(100) NOT NULL,
+    language VARCHAR(50),
+    genre VARCHAR(50),
+    duration INT -- in minutes
+);
+
+
+
+CREATE TABLE Show (
+    show_id INT AUTO_INCREMENT PRIMARY KEY,
+    movie_id INT NOT NULL,
+    theatre_id INT NOT NULL,
+    show_date DATE NOT NULL,
+    show_time TIME NOT NULL,
+    FOREIGN KEY (movie_id) REFERENCES Movie(movie_id),
+    FOREIGN KEY (theatre_id) REFERENCES Theatre(theatre_id)
+);
+
+
+
+//queries
+
+INSERT INTO Theatre (theatre_name, location)
+VALUES
+('PVR Cinemas', 'Bangalore'),
+('INOX', 'Mumbai'),
+('Cinepolis', 'Delhi'),
+('PVR Cinemas',punjab);
+
+
+//movie Query
+INSERT INTO Movie (movie_name, language, genre, duration)
+VALUES
+('Inception', 'English', 'Sci-Fi', 148),
+('3 Idiots', 'Hindi', 'Comedy-Drama', 170),
+('KGF', 'Kannada', 'Action', 156);
+
+//show query
+INSERT INTO Show (movie_id, theatre_id, show_date, show_time)
+VALUES
+(1, 1, '2025-08-22', '10:00:00'),
+(1, 1, '2025-08-22', '14:00:00'),
+(2, 1, '2025-08-22', '18:00:00'),
+(3, 2, '2025-08-22', '16:30:00'),
+(2, 3, '2025-08-23', '20:00:00');
+
+
+
+//queries
+List down all the shows on a given date at a given theatre along with show timings.
+SELECT 
+    t.theatre_name,
+    m.movie_name,
+    s.show_date,
+    s.show_time
+FROM Show s
+JOIN Movie m ON s.movie_id = m.movie_id
+JOIN Theatre t ON s.theatre_id = t.theatre_id
+WHERE t.theatre_name = 'PVR Cinemas'
+  AND s.show_date = '2025-08-22'
+ORDER BY s.show_time;
+
+
+
+
+
+//query 
+All movies running on a given date.Along with all theatres where each movie is playing
+
+SELECT 
+    m.movie_name,
+    t.theatre_name,
+    s.show_date,
+    s.show_time
+FROM Show s
+JOIN Movie m ON s.movie_id = m.movie_id
+JOIN Theatre t ON s.theatre_id = t.theatre_id
+WHERE s.show_date = '2025-08-22'
+ORDER BY m.movie_name, s.show_time;
+
+
+
+
